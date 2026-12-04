@@ -73,7 +73,7 @@ int main(){
         //La stringa viene stampata dopo che il contatore supera una certa soglia, questo perchè printare a schermo è un operazione molto lenta
         if(pointer_inizio >= pointer_fine){
             //Ho provato a usare WriteConsoleA ma i limiti sull'array rompevano fin troppo le palle
-            fwrite(buffer_primi_char, 1, size_t(pointer_inizio - buffer_primi_char), stdout); //Ho provato a usare WriteConsoleA ma i limiti sull'array rompevano fin troppo le palle, ho messo 1 al posto di sizeof(char)
+            fwrite(buffer_primi_char, 1, (size_t)(pointer_inizio - buffer_primi_char), stdout); //Ho provato a usare WriteConsoleA ma i limiti sull'array rompevano fin troppo le palle, ho messo 1 al posto di sizeof(char)
             pointer_inizio = buffer_primi_char; //riinizializziamo il pointer_inizio all'inizio del buffer di numeri primi
         }
     }
