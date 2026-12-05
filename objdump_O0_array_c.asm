@@ -1,5 +1,6 @@
 
 a:     formato del file elf64-x86-64
+# ATTENZIONE, disassemblato con objdump -D -M intel --no-show-raw-insn --no-addresses a > objdump_O0_array_c.asm
 
 
 Disassemblamento della sezione .note.gnu.build-id:
