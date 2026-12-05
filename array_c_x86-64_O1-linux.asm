@@ -1,44 +1,44 @@
 ; GENERATO con gcc_strict -S -masm=intel -O1 array_c.c -o array_c_x86-64_O1.asm
 
-	.file	"array_c.c"
-	.intel_syntax noprefix
-	.text
-	.section	.rodata.str1.1,"aMS",@progbits,1
+	.file	"array_c.c" ;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.intel_syntax noprefix ;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.text					;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.section	.rodata.str1.1,"aMS",@progbits,1 ;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
 .LC0:
-	.string	"valore: %d\n"
-	.text
-	.globl	"main"
-	.type	"main", @function
-"main":
-.LFB11:
-	.cfi_startproc
-	push	rbp
-	.cfi_def_cfa_offset 16
-	.cfi_offset 6, -16
-	push	rbx
-	.cfi_def_cfa_offset 24
-	.cfi_offset 3, -24
-	sub	rsp, 8
-	.cfi_def_cfa_offset 32
-	mov	ebx, 11
-	lea	rbp, .LC0[rip]
-.L2:
-	mov	esi, 0
-	mov	rdi, rbp
-	mov	eax, 0
-	call	"printf"@PLT
-	sub	ebx, 1
-	jne	.L2
-	mov	eax, 0
-	add	rsp, 8
-	.cfi_def_cfa_offset 24
-	pop	rbx
-	.cfi_def_cfa_offset 16
-	pop	rbp
-	.cfi_def_cfa_offset 8
-	ret
-	.cfi_endproc
-.LFE11:
-	.size	"main", .-"main"
-	.ident	"GCC: (GNU) 16.2.1 20260810"
-	.section	.note.GNU-stack,"",@progbits
+	.string	"valore: %d\n"			;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.text							;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.globl	"main"					;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI E DICHIARAZIONE GLOBALE DEL "main"
+	.type	"main", @function		;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI E DICHIARAZIONE DEL "main" COME FUNZIONE
+"main":		;DICHIARAZIONE DEL SETTORE "main"
+.LFB11:		;DICHIARAZIONE DEL SETTORE LFB11
+	.cfi_startproc	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	push	rbp		;SOTTRAE AL VALORE IN rsp 8 BYTE E A QUELL'INDIRIZZO DI MEMORIA SALVA IL VALORE CORRENTE DI rbp
+	.cfi_def_cfa_offset 16	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.cfi_offset 6, -16	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	push	rbx			; ABBASSA DI 8 BYTE rsp E SALVA A QUELL'INDIRIZZO IN MEMORIA IL VALORE DI rbx
+	.cfi_def_cfa_offset 24	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.cfi_offset 3, -24	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	sub	rsp, 8			;SOTTRAE A rsp 8 BYTE
+	.cfi_def_cfa_offset 32 ;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	mov	ebx, 11			;SPOSTA IL VALORE 11 ALL'INTERNO DI ebx
+	lea	rbp, .LC0[rip]	;SPOSTA IN rbp L'INDIRIZZO DI MEMORIA (CALCOLATO RISPETTO A rip) DI LC0 DOVE SI TROVA LA STRINGA COSTANTE DI printf()
+.L2:	;DICHIARAZIONE DEL SETTORE L2
+	mov	esi, 0			;AZZERAMENTO DI esi
+	mov	rdi, rbp		;SPOSTA IL VALORE DI rbp IN rdi
+	mov	eax, 0			;AZZERAMENTO DI eax
+	call	"printf"@PLT		;CHIAMATA ESTERNA ALLA FUNZIONE printf() DI LIBC
+	sub	ebx, 1		;SOTTRAE A ebx IL VALORE 1
+	jne	.L2 		;JUMP CONDIZIONATO A L2 CHE TRA L'ALTRO È IL SETTORE CHE CONTIENE QUESTA ISTRUZIONE
+	mov	eax, 0		;AZZERA eax DOPO printf() PERCHÈ MOLTO PROBABILMENTE printf() LO HA SPORCATO
+	add	rsp, 8		;AGGIUNGE 8 AL VALORE SALVATO IN rsp
+	.cfi_def_cfa_offset 24	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	pop	rbx					; INVERSIONE DI PUSH, QUELLO CHE FA È CHE mov rbx, rsp E POI INCREMENTA rsp DI 8 BYTE
+	.cfi_def_cfa_offset 16	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	pop	rbp					;INVESIONE DI PUSH mov rpb, rsp E POI AUMENTA rsp DI 8 BYTE
+	.cfi_def_cfa_offset 8	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	ret		;INCREMENTA rsp DI 8 BYTE CI SALTA DENTRO
+	.cfi_endproc	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+.LFE11:			;DICHIARAZIONE DEL SETTORE LFE11
+	.size	"main", .-"main"	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.ident	"GCC: (GNU) 16.2.1 20260810"	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
+	.section	.note.GNU-stack,"",@progbits	;ROBA PER ASSEMBLER, LINKER, DEBUGGER, TABELLA DEI SIMBOLI
