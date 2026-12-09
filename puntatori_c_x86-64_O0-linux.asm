@@ -252,7 +252,7 @@
 	lea	rax, -112[rbp]	;SALVIAMO IL VALORE DI MEMORIA BASE - 112 BYTE (CORRISPONDE A &pointer_2_char) IN rax
 	mov	QWORD PTR -104[rbp], rax	;SALVIAMO IL VALORE DI rax IN MEMORIA A BASE - 104 BYTE (STIAMO FACENDO char*** pointer_3_char = &pointer_2_char)
 	movzx	eax, BYTE PTR -157[rbp] ;movzx RIEMPIE (IN QUEESTO CASO CON UN BYTE (8 BIT)) eax (REGISTRO A 32 BIT) CON 8 BYTE DALLA MEMORIA BASE - 157 BYTE (DOVE SI TROVA char_char) E RIEMPIE I BIT SUPERIORI DEL REGISTRO CON ZERI
-	movsx	eax, al	;(al È IL REGISTRO A 8 BIT BASSI SOTTOPARTE DI rax) QUI COPIAMO SOLO 8 BIT DI al IN eax (ANCHE SE IN TEORIA SONO GIÀ LÌ) E IL RESTO LI RIEMPIAMO DI ZERI
+	movsx	eax, al	;(al È IL REGISTRO A 8 BIT BASSI SOTTOPARTE DI rax) QUI COPIAMO SOLO 8 BIT DI al IN eax (ANCHE SE IN TEORIA SONO GIÀ LÌ) E IL RESTO LI RIEMPIAMO DEL BIT DEL SEGNO (movsx DIVERSO DA movzx)
 	lea	rdx, .LC0[rip]	;COPIAMO IN rdx L'INDIRIZZO DI MEMORIA CORRISPONDENTE A rip + distanza(rip, LC0)
 	mov	esi, eax	;COPIAMO IL VALORE DI eax IN esi (QUI C'È 'a')
 	mov	rdi, rdx	;COPIAMO IL VALORE DI rdx IN rdi
@@ -275,19 +275,19 @@
 	mov	rdi, rdx	;SALVIAMO IL VALORE DI rdx IN rdi
 	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -120[rbp]
-	movzx	eax, BYTE PTR [rax]
-	movsx	eax, al
-	lea	rdx, .LC4[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -120[rbp]	;SALVIAMO IN rax 64 BIT DI QUELLO CHE È SALVATO IN MEMORIA PARTENDO DA BASE - 120 BYTE (IN QUESTO SPAZIO C'È IL VALORE DI MEMORIA CHE PUNTA A char_char)
+	movzx	eax, BYTE PTR [rax]		;COPIAMO IL VALORE (IN 8 BIT) IN MEMORIA A CUI rax PUNTA E LO SALVIAMO IN eax (E ESTENDIAMO ZERO A TUTTI I BIT NON SCRITTI SECONDO movzx CHE È DIVERSO DA movsx)
+	movsx	eax, al			;RIFACCIAMO LA STESSA COSA USANDO al (COPIAMO IL VALORE PRESENTE IN al, CHE È LA PARTE A 8 BIT DI eax) E ÒA SALVIAMO IN eax PROLUNGANDO ZERO (movzx È DIVERSO DA movsx) TUTTI I BIT NON SCRITTI
+	lea	rdx, .LC4[rip]	;SALVIAMO IL VALORE DI MEMORIA rip + distanza(rip, LC4) E COPIAMOLO IN rdx
+	mov	esi, eax	;COPIAMO eax IN esi PER USARE printf()
+	mov	rdi, rdx	;COPIAMO rdx IN rdi PER USARE printf()
+	mov	eax, 0		;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -120[rbp]
-	lea	rdx, .LC5[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -120[rbp]		;SALVIAMO IN rax L'INDIRIZZO DI BASE - 120 BYTE (CHE CORRISPONDE ALL'INDIRIZZO DOVE SI TROVA pointer_char)
+	lea	rdx, .LC5[rip]		;SALVIAMO IN rax IL VALORE DI MEMORIA CHE CORRISPONDE A rip + distanza(rip, .LC5)
+	mov	rsi, rax	;SALVIAMO IL VALORE CHE PRIMA ABBIAMO SALVATO IN rax IN rsi
+	mov	rdi, rdx	;SALVIAMO IL VALORE CHE PRIMA ABBIAMO MESSO IN rdx IN rdi
+	mov	eax, 0		;AZZERARE eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC6[rip]
 	mov	esi, 8
