@@ -337,371 +337,373 @@
 	mov	rdi, rax	;SPOSTIAMO rax IN rdi
 	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC14[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC14[rip]	;SALVARE IN rax L'INDIRIZZO rip + distanza(rip, LC14)
+	mov	esi, 8	;SALVARE IN esi 8 SEMPRE PER sizeof()
+	mov	rdi, rax	;SALVARE IN rdi IL VALORE DI rax
+	mov	eax, 0	;AZZERARE eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC15[rip]
-	mov	esi, 1
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC15[rip]	;SALVARE IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC15)
+	mov	esi, 1	;SPOSTA IN esi IL VALORE 1 SEMPRE PER sizeof()			
+	mov	rdi, rax	;SPOSTA IN rdi IL VALORE DI rax
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC16[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC16[rip]	;INSERISCI IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC16)
+	mov	esi, 8	;SPOSTA 8 IN esi PER sizeof()
+	mov	rdi, rax	;SPOSTA IL VALORE DI rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -104[rbp]
-	lea	rdx, .LC17[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -104[rbp]	;SPOSTA 64 BIT PARTENDO DA BASE - 104 BYTE (qui è dove si trova char*** pointer_3_char = &pointer_2_char) IN MEMORIA E MUOVILI IN rax 
+	lea	rdx, .LC17[rip]	;METTI IN rdx IL VALORE DI MEMORIA ASSOCIATO A rip + distanza(rip, LC17)
+	mov	rsi, rax	;SPOSTA IL VALORE DI rax IN rsi
+	mov	rdi, rdx	;SPOSTA IL VALORE DI rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -104[rbp]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC18[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -104[rbp]	;SPOSTA IN rax L'INDIRIZZO BASE - 104 BYTE (CHE CORRISPONDE A char*** pointer_3_char = &pointer_2_char)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE A CUI rax PUNTA IN MEMORIA
+	lea	rdx, .LC18[rip]	;SPOSTARE IN rdx L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC18); HO SCOPERTO CHE NON SI PUÒ UTILIZZARE mov SUL REGISTRO rip SENZA DEFERENZIARLO CON [rip] MA A QUEL PUNTO LO USI COME PUNTATORE
+	mov	rsi, rax	;SPOSTARE IL VALORE DI rax IN rsi
+	mov	rdi, rdx	;SPOSTARE IL VALORE di rdx IN rdi
+	mov	eax, 0		;AZZERARE eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -104[rbp]
-	mov	rax, QWORD PTR [rax]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC19[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -104[rbp]	;SPOSTARE IN rax IL VALORE A 64 BIT IN MEMORIA PARTENDO DA BASE - 104 BYTE (DOVE SI TROVA char*** pointer_3_char = &pointer_2_char)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE A 64 BIT IN MEMORIA A CUI rax PUNTA	(SIAMO A char** pointer_2_char = &pointer_char)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE A 64 BIT IN MEMORIA A CUI rax PUNTA	(SIAMO A char* pointer_char = &char_char)
+	lea	rdx, .LC19[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + dimensione(rip, LC19)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -104[rbp]
-	mov	rax, QWORD PTR [rax]
-	mov	rax, QWORD PTR [rax]
-	movzx	eax, BYTE PTR [rax]
-	movsx	eax, al
-	lea	rdx, .LC20[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -104[rbp]	;SPOSTA 64 BIT DALLA MEMORIA PARTENDO DA BASE - 104 BYTE (DOVE SI TROVA char* pointer_3_char = &pointer_2_char) IN rax
+	mov	rax, QWORD PTR [rax]	;SPOSTA 64 BIT IN rax PARTENDO DAI DATI DOVE rax PUNTA (*pointer_3_char)
+	mov	rax, QWORD PTR [rax]	;SPOSTA 64 BIT IN rax PARTENDO DAI DATI DOVE rax PUNTA (**pointer_3_char)
+	movzx	eax, BYTE PTR [rax]	;SPOSTA 8 BIT IN eax PARTENDO DAI DATI DOVE rax PUNTA (***pointer_3_char) E RIEMPI TUTTI I BIT NON MODIFICATI CON ZERI (movzx)
+	movsx	eax, al	;SPOSTA IL CONTENUTO DI al IN eax E RIEMPI TUTTI I BIT NON MODIFICATI CON IL BIT DEL SEGNO DI al (movsx)
+	lea	rdx, .LC20[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC20)
+	mov	esi, eax	;SPOSTA eax IN esi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -104[rbp]
-	lea	rdx, .LC21[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -104[rbp]	;PIAZZA IN rax IL VALORE DI MEMORIA BASE - 104 (char*** pointer_3_char = &pointer_2_char)
+	lea	rdx, .LC21[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC21)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC22[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC22[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA DI rip + distanza(rip, LC22)
+	mov	esi, 8	;SPOSTA IL VALORE DI 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC23[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC23[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA DI rip + distanza(rip, LC23)
+	mov	esi, 8	;SPOSTA IN esi IL VALORE 8 (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC24[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC24[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC24)
+	mov	esi, 8	;SPOSTA IN esi il valore di 8 (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC25[rip]
-	mov	esi, 1
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC25[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC25)
+	mov	esi, 1	;SPOSTA IN esi IL VALORE 1 (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC26[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC26[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC26)
+	mov	esi, 8	;SPOSTA IL VALORE 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	edi, 10
+	mov	edi, 10	;SPOSTA IL VALORE 10 IN edi (PROBABILMENTE PER I CICLI for(;;) DOPO )
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -156[rbp], 12345
-	lea	rax, -156[rbp]
-	mov	QWORD PTR -96[rbp], rax
-	lea	rax, -96[rbp]
-	mov	QWORD PTR -88[rbp], rax
-	lea	rax, -88[rbp]
-	mov	QWORD PTR -80[rbp], rax
-	mov	eax, DWORD PTR -156[rbp]
-	lea	rdx, .LC27[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	DWORD PTR -156[rbp], 12345	;MUOVE IL VALORE 12345 IN MEMORIA A BASE - 156 BYTE (int int_int = 12345)
+	lea	rax, -156[rbp]	;MUOVE IN rax IL VALORE DI MEMORIA BASE - 156 BYTE (DOVE SI TROVA int_int)
+	mov	QWORD PTR -96[rbp], rax	;METTI 64 BIT IN MEMORIA BASE - 96 BYTE CHE PARTE DA rax (int* pointer_int = &int_int)
+	lea	rax, -96[rbp]	;SPOSTA IN rax IL VALORE DI MEMORIA BASE - 96 BYTE (DOVE SI TROVA pointer_int)
+	mov	QWORD PTR -88[rbp], rax	;SPOSTA IN MEMORIA A BASE - 88 BYTE IL VALORE A 64 BIT CONTENUTO IN rax (DOVE SI TROVA pointer_int) (int** pointer_2_int = &pointer_int)
+	lea	rax, -88[rbp]	;SPOSTA IN rax IL VALORE DI MEMORIA BASE - 88 BYTE
+	mov	QWORD PTR -80[rbp], rax	;SPOSTA IN MEMORIA A BASE - 80 BYTE IL VALORE DI MEMORIA A 64 BIT CONTENUTO IN rax (DOVE SI TROVA pointer_2_int) (int*** pointer_3_int = &pointer_2_int)
+	mov	eax, DWORD PTR -156[rbp]	;MUOVI IN eax IL VALORE DI MEMORIA A 32 BIT CHE PARTE DA BASE - 156 BYTE (DOVE SI TROVA int_int)
+	lea	rdx, .LC27[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC27)
+	mov	esi, eax	;SPOSTA eax IN esi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC28[rip]
-	mov	esi, 4
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC28[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC28)
+	mov	esi, 4	;SPOSTA 4 IN esi (UN int IN C È 4 BYTE, sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -156[rbp]
-	lea	rdx, .LC29[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -156[rbp]	;SPOSTA IN rax IL VALORE DI MEMORIA BASE - 156 BYTE (&int_int)
+	lea	rdx, .LC29[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC29)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -96[rbp]
-	lea	rdx, .LC30[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -96[rbp]	;SPOSTA 64 BIT DALLA MEMORIA BASE - 96 BYTE (DOVE SI TROVA int* pointer_int = &int_int)
+	lea	rdx, .LC30[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC30)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -96[rbp]
-	mov	eax, DWORD PTR [rax]
-	lea	rdx, .LC31[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -96[rbp]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT PARTENDO DA BASE - 96 BYTE (int* pointer_int = &int_int)
+	mov	eax, DWORD PTR [rax]	;SPOSTA IN eax IL VALORE IN MEMORIA A 32 BIT A CUI rax PUNTA (*pointer_int == int_int = 12345)
+	lea	rdx, .LC31[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC31)
+	mov	esi, eax	;SPOSTA IN esi IL VALORE IN eax
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -96[rbp]
-	lea	rdx, .LC32[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -96[rbp]	;SPOSTA IL VALORE DI MEMORIA BASE - 96 BYTE IN rax
+	lea	rdx, .LC32[rip]	;SPOSTA IL VALORE DI MEMORIA rip + distanza(rip, LC32) IN rdx
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC33[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC33[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC33)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC34[rip]
-	mov	esi, 4
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC34[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC34)
+	mov	esi, 4	;SPOSTA 4 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC35[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC35[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC35)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -88[rbp]
-	lea	rdx, .LC36[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -88[rbp]	;SPOSTA IN rax IL VALORE A 64 BIT DALLA MEMORIA PARTENDO DA BASE -88 BYTE (DOVE SI TROVA int** pointer_2_int = &pointer_int)
+	lea	rdx, .LC36[rip]	;SPOSTIAMO IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC36)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -88[rbp]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC37[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -88[rbp]	;SPOSTA IN rax IL VALORE A 64 BIT DALLA MEMORIA PARTENDO DA BASE -88 BYTE (DOVE SI TROVA int** pointer_2_int = &pointer_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA (A 64 BIT) A CUI rax PUNTA (*pointer_2_int = pointer_int)
+	lea	rdx, .LC37[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC37)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -88[rbp]
-	mov	rax, QWORD PTR [rax]
-	mov	eax, DWORD PTR [rax]
-	lea	rdx, .LC38[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -88[rbp]	;SPOSTA IN rax IL VALORE A 64 BIT DALLA MEMORIA PARTENDO DA BASE -88 BYTE (DOVE SI TROVA int** pointer_2_int = &pointer_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA (A 64 BIT) A CUI rax PUNTA (*pointer_2_int = pointer_int)
+	mov	eax, DWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 32 BIT A CUI rax PUNTA (**pointer_2_int = int_int)
+	lea	rdx, .LC38[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC38)
+	mov	esi, eax	;SPOSTA eax IN esi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -88[rbp]
-	lea	rdx, .LC39[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -88[rbp]	;SPOSTA IN rax IL VALORE DI MEMORIA DI BASE - 88 BYTE (DOVE SI TROVA char** pointer_2_int = &pointer_int)
+	lea	rdx, .LC39[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC39)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC40[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC40[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC40)
+	mov	esi, 8	;SPOSTA 8 IN eax (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC41[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC41[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC41)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC42[rip]
-	mov	esi, 4
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC42[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC42)
+	mov	esi, 4	;SPOSTA 4 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC43[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC43[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC43)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -80[rbp]
-	lea	rdx, .LC44[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -80[rbp]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT DA BASE - 80 BYTE (int*** pointer_3_int = &pointer_2_int)
+	lea	rdx, .LC44[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC44)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -80[rbp]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC45[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -80[rbp]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT DA BASE - 80 BYTE (int*** pointer_3_int = &pointer_2_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT A CUI rax PUNTA (*pointer_3_int = pointer_2_int)
+	lea	rdx, .LC45[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC45)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -80[rbp]
-	mov	rax, QWORD PTR [rax]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC46[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -80[rbp]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT DA BASE - 80 BYTE (int*** pointer_3_int = &pointer_2_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT A CUI rax PUNTA (*pointer_3_int = pointer_2_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT A CUI rax PUNTA (**pointer_3_int = pointer_int )
+	lea	rdx, .LC46[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC46)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -80[rbp]
-	mov	rax, QWORD PTR [rax]
-	mov	rax, QWORD PTR [rax]
-	mov	eax, DWORD PTR [rax]
-	lea	rdx, .LC47[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -80[rbp]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT DA BASE - 80 BYTE (int*** pointer_3_int = &pointer_2_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT A CUI rax PUNTA (*pointer_3_int = pointer_2_int)
+	mov	rax, QWORD PTR [rax]	;SPOSTA IN rax IL VALORE IN MEMORIA A 64 BIT A CUI rax PUNTA (**pointer_3_int = pointer_int )
+	mov	eax, DWORD PTR [rax]	;SPOSTA IN eax IL VALORE IN MEMORIA A 32 BIT A CUI rax PUNTA (***pointer_3_int = int_int = 12345)
+	lea	rdx, .LC47[rip]	;SPOSTA IN rdx IL VALORE IN MEMORIA rip + distanza(rip, LC47)
+	mov	esi, eax	;SPOSTA eax IN esi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -80[rbp]
-	lea	rdx, .LC48[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -80[rbp]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA BASE - 80 BYTE (char*** pointer_3_int = &pointer_2_int)
+	lea	rdx, .LC48[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC48)
+	mov	rsi, rax	;SPOSTA rax IN rsi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC49[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC49[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC49)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC50[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC50[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC50)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC51[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC51[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC51)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC52[rip]
-	mov	esi, 4
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC52[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC52)
+	mov	esi, 4	;SPOSTA 4 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC53[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC53[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC53)
+	mov	esi, 8	;SPOSTA 8 IN esi (sizeof())
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	edi, 10
+	mov	edi, 10	;RIFACCIAMO QUELLO CHE ABBIAMO FATTO PRIMA SPOSTIAMO 10 IN edi (PROBABILMENTE IN PREPARAZIONE DEL for(;;))
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -152[rbp], 0
-	jmp	.L8
-.L9:
-	mov	eax, DWORD PTR -152[rbp]
-	cdqe
-	lea	rdx, 0[0+rax*4]
-	lea	rax, "array_int_globale"[rip]
-	mov	eax, DWORD PTR [rdx+rax]
-	lea	rdx, .LC54[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	DWORD PTR -152[rbp], 0	;INSERIAMO 0 A 32 BIT (TIPO int IN C) ALLA POSIZIONE DI MEMORIA BASE - 152 BYTE (PROBABILMENTE int i = 0)
+	jmp	.L8	;SALTO INCONDIZIONATO A L8
+.L9:	;SEZIONE L9
+	mov	eax, DWORD PTR -152[rbp]	;SPOSTA IN eax IL VALORE A 32 BIT A BASE - 152 BYTE (int i)
+	cdqe;(OPERA PER QUALCHE MOTIVO SOLO E UNICAMENTE SU rax)	;ALLUNGA UN NUMERO A 32 BIT A UN NUMERO A 64 BIT ESTENDENDO IL BIT DEL SEGNO
+	lea	rdx, 0[0+rax*4]	;SALVA IN rdx L'INDIRIZZO DI MEMORIA rax*4; GLI ZERI SONO MESSI COME SPECIFICA PER INDICARE ESATTAMENTE COME ACCADE IL CALCOLO E PERCHÈ A LIVELLO DI LINGUAGGIO MACCHINA APPAIONO ZERI
+	lea	rax, "array_int_globale"[rip]	;SPOSTA IN rax IL VALORE DI MEMORIA rip + distanza(rip, array_int_globale)
+	mov	eax, DWORD PTR [rdx+rax]	;COPIA DENTRO eax IL VALORE IN MEMORIA (A 32 BIT) CHE POSSIEDE L'INDIRIZZO (rdx + rax) CORRISPONDE ALL'AVANZAMENTO NELLA LETTURA DEL array_int_globale[i]
+	lea	rdx, .LC54[rip]	;SALVA IN eax IL VALORE DI MEMORIA DI rip + distanza(rip, LC54)
+	mov	esi, eax	;SALVA eax IN esi
+	mov	rdi, rdx	;SALVA rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -152[rbp], 1
-.L8:
-	cmp	DWORD PTR -152[rbp], 10
-	jle	.L9
-	mov	edi, 10
+	add	DWORD PTR -152[rbp], 1	;AGGIUNGI A i 1 (QUINDI i++)
+.L8:	;SEZIONE L8
+	cmp	DWORD PTR -152[rbp], 10	;COMPARA IL VALORE SALVATO A BASE - 152 BYTE (int i = 0) CON 10 (i <= 10)
+	jle	.L9	;SALTO CONDIZIONATO A L9 SOLO SE IL CONTROLLO SOPRA RISULTA i <= 10
+	mov	edi, 10	;SALVA ANCORA UNA VOLTA 10 IN edi (?????)
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, "array_int_globale"[rip]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 11
-	mov	rdi, rax
-	call	"scrivi_array"
-	mov	DWORD PTR -148[rbp], 0
-	jmp	.L10
-.L11:
-	mov	eax, DWORD PTR -148[rbp]
-	cdqe
-	lea	rdx, 0[0+rax*4]
-	lea	rax, "array_int_globale"[rip]
-	mov	eax, DWORD PTR [rdx+rax]
-	lea	rdx, .LC55[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, "array_int_globale"[rip]	;SALVA IN rax IL VALORE DI MEMORIA rip + distanza(rip, array_int_globale)
+	mov	QWORD PTR -72[rbp], rax	;COPIA IL VALORE SALVATO IN rax CON 64 BIT ALLA POSIZIONE IN MEMORIA BASE - 72 BYTE
+	mov	rax, QWORD PTR -72[rbp]	;SPOSTA IN rax IL VALORE DELLA MEMORIA IN FORMATO 64 BIT CON INDIRIZZO BASE - 72 BYTE (DOVE ABBIAMO SALVATO L'INDIRIZZO DELL'INIZIO DI array_int_globale)
+	mov	esi, 11	;MUOVI 11 DENTRO esi (PROBABILMENTE L'INIZIO DEL CICLO for(;;) DENTRO scrivi_array CON i <= 11 DOVE 11 È int dimensione)
+	mov	rdi, rax	;SPOSTA rax DENTRO rdi (rax FA DA PUNTATORE ALL'INIZIO DI array_int_globale)
+	call	"scrivi_array"	;CHIAMA LA FUNZIONE scrivi_array ALL'INTERNO DEL PROGRAMMA
+	mov	DWORD PTR -148[rbp], 0	;METTE 0 IN FORMA DI 32 BIT (int IN C) DENTRO BASE - 148 BYTE IN MEMORIA (PROBABILMENTE int i = o PER UN ALTRO CICLO for(;;))
+	jmp	.L10	;SALTO INCONDIZIONATO A SEZIONE L10
+.L11:	;SEZIONE L11
+	mov	eax, DWORD PTR -148[rbp]	;SPOSTA int i DENTRO eax
+	cdqe	;ESTENDE IL VALORE A 32 BIT DI i A UN VALORE A 64 BIT ESTENDENDO IL BIT DEL SEGNO (FUNZIONA SOLO CON rax)
+	lea	rdx, 0[0+rax*4]	;FA IL CALCOLO VISTO SOPRA rax*4 E METTE QUESTO INDIRIZZO IN rdx
+	lea	rax, "array_int_globale"[rip]	;SALVA IN rax L'INDIRIZZO rip + distanza(rip, array_int_globale)
+	mov	eax, DWORD PTR [rdx+rax]	;FA IL CALCOLO DI PRIMA SOMMANDO (rax+rdx) E SALVANDO IL VALORE IN MEMORIA CHE SI TROVA A QUELL'INDIRIZZO (ANCHE QUI STIAMO SCORRENDO NELL'array_int_globale[i])
+	lea	rdx, .LC55[rip]	;SALVIAMO IN rdx IL VALORE DI MEMORIA rip + dimensione(rip, LC55)
+	mov	esi, eax	;SALVIAMO eax IN esi
+	mov	rdi, rdx	;SALVIAMO rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -148[rbp], 1
-.L10:
-	cmp	DWORD PTR -148[rbp], 10
-	jle	.L11
-	mov	edi, 10
+	add	DWORD PTR -148[rbp], 1	;AGGIUNGI AD i 1 (quindi i++)
+.L10:	;SEZIONE L10
+	cmp	DWORD PTR -148[rbp], 10	;COMPARA 10 CON L'int i = 0 DI PRIMA A BASE - 148 BYTE
+	jle	.L11	;SE DAL CONTROLLO RISULTA i <= 10 ALLORA PARTE QUESTO SALTO CONDIZIONATO
+	mov	edi, 10	;RISALVIAMO ANCORA 10 IN edi (?????)
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, "array_non_inizializzato"[rip]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 100
-	mov	rdi, rax
-	call	"scrivi_array"
-	mov	DWORD PTR -144[rbp], 0
-	jmp	.L12
-.L13:
-	mov	eax, DWORD PTR -144[rbp]
-	cdqe
-	lea	rdx, 0[0+rax*4]
-	lea	rax, "array_non_inizializzato"[rip]
-	mov	eax, DWORD PTR [rdx+rax]
-	lea	rdx, .LC56[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, "array_non_inizializzato"[rip]	;SALVA L'INDIRIZZO rip + distanza(rip, array_non_inizializzato) IN rax
+	mov	QWORD PTR -72[rbp], rax	;SPOSTA IL VALORE IN rax IN MEMORIA BASE - 72 BYTE SOTTO FORMA DI 64 BIT
+	mov	rax, QWORD PTR -72[rbp]	;SPOSTA L'INDIRIZZO SOPRA CALCOLATO IN rax
+	mov	esi, 100	;SPOSTA 100 IN esi (QUESTO PER IL CICLO for(;;) PER SCRIVERE A SCHERMO array_non_inizializzato modificato (dopo essere stato scritto da scrivi_array))
+	mov	rdi, rax	;SALVA rax IN rdi (ADESSO rdi HA L'INDIRIZZO DELL'INIZIO DI array_non_inizializzato)
+	call	"scrivi_array"	;CHIAMA LA FUNZIONE scrivi_array PRESENTE NEL PROGRAMMA
+	mov	DWORD PTR -144[rbp], 0	;AZZERA ALTRI 32 BIT DI MEMORIA (BASE - 144 BYTE) QUINDI PROBABILMENTE ALTRO int i = 0
+	jmp	.L12	;SALTO INCODIZIONATO ALLA SEZIONE L12
+.L13:	;SEZIONE L13
+	mov	eax, DWORD PTR -144[rbp]	;MUOVI IL VALORE DI i DENTRO eax
+	cdqe	;ESTENDI IL VALORE DI i A 64 BIT PROLUNGANDO IL BIT DEL SEGNO
+	lea	rdx, 0[0+rax*4]	;FAI SEMPRE IL CALCOLO DELL'INDIRIZZO rax*4 E METTILO IN rdx
+	lea	rax, "array_non_inizializzato"[rip]	;SPOSTA IN rax L'INDIRIZZO rip + distanza(rip, array_non_inizializzato)
+	mov	eax, DWORD PTR [rdx+rax]	;ANCORA METTIAMO IL VALORE A 32 BIT A CUI (rdx+rax) PUNTA IN eax (SCORRIAMO array_non_inizializzato(i))
+	lea	rdx, .LC56[rip]	;SPOSTIAMO IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC56)
+	mov	esi, eax	;SPOSTIAMO eax IN esi
+	mov	rdi, rdx	;SPOSTIAMO rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -144[rbp], 1
-.L12:
-	cmp	DWORD PTR -144[rbp], 99
-	jle	.L13
-	mov	edi, 10
+	add	DWORD PTR -144[rbp], 1	;AGGIUNGE 1 a i (QUINDI i++)
+.L12:	;SEZIONE L12
+	cmp	DWORD PTR -144[rbp], 99	;COMPARA int i = 0 CON 99 (i <= 99 o i < 100)
+	jle	.L13	;SALTO CONDIZIONATO SOLO SE È VERO CHE i <= 99
+	mov	edi, 10	;ANCORA STO CAZZO DI mov edi, 10
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -64[rbp], 10
-	mov	DWORD PTR -60[rbp], 9
-	mov	DWORD PTR -56[rbp], 8
-	mov	DWORD PTR -52[rbp], 7
-	mov	DWORD PTR -48[rbp], 6
-	mov	DWORD PTR -44[rbp], 5
-	mov	DWORD PTR -40[rbp], 4
-	mov	DWORD PTR -36[rbp], 3
-	mov	DWORD PTR -32[rbp], 2
-	mov	DWORD PTR -28[rbp], 1
-	mov	DWORD PTR -24[rbp], 0
-	mov	DWORD PTR -140[rbp], 0
-	jmp	.L14
-.L15:
-	mov	eax, DWORD PTR -140[rbp]
-	cdqe
-	mov	eax, DWORD PTR -64[rbp+rax*4]
-	lea	rdx, .LC57[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	;A QUANTO PARE SOTTO DICHIARAZIONE DI array_int_locale
+	;DICHIARAZIONE SOTTO DI array_int_globale
+	mov	DWORD PTR -64[rbp], 10 ;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -60[rbp], 9	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -56[rbp], 8	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -52[rbp], 7	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -48[rbp], 6	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -44[rbp], 5	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -40[rbp], 4	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -36[rbp], 3	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -32[rbp], 2	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -28[rbp], 1	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -24[rbp], 0	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	mov	DWORD PTR -140[rbp], 0	;DICHIARAZIONE DI UN ELEMENTO (DWORD <-> int) DI UN ARRAY
+	jmp	.L14	;SALTO INCODIZIONATO ALLA SEZIONE L14
+.L15:	;SEZIONE L15
+	mov	eax, DWORD PTR -140[rbp]	;SPOSTIAMO i DENTRO eax
+	cdqe	;ESTENDIAMO i DA 32 BIT A 64 BIT ALLUNGANDO IL BIT DEL SEGNO
+	mov	eax, DWORD PTR -64[rbp+rax*4]	;SPOSTIAMO IN eax IL VALORE CHE SI TROVA ALL'INDIRIZZO (BASE + (rax * 4)) - 64 BYTE (STIAMO SCORRENDO L'ARRAY DICHIARATO PRIMA USANDO i)
+	lea	rdx, .LC57[rip]	;SALVIAMO IN rdx L'INDIRIZZO rip + distanza(rip, LC57)
+	mov	esi, eax	;SALVIAMO eax IN esi
+	mov	rdi, rdx	;SALVIAMO rdx IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -140[rbp], 1
-.L14:
-	cmp	DWORD PTR -140[rbp], 10
-	jle	.L15
-	mov	edi, 10
+	add	DWORD PTR -140[rbp], 1	;AGGIUNGE 1 A i (QUINDI i++)
+.L14:	;SEZIONE L14
+	cmp	DWORD PTR -140[rbp], 10	;COMPARIAMO int i = 0 CON 10 (i <= 10)
+	jle	.L15	;SALTO CONDIZIONATO DAL FATTO CHE I <= 10 SIA VERO
+	mov	edi, 10	;E DI NUOVO PER QUALCHE MOTIVO METTIAMO 10 DENTRO edi
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -64[rbp]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 11
-	mov	rdi, rax
-	call	"scrivi_array"
-	mov	DWORD PTR -136[rbp], 0
-	jmp	.L16
-.L17:
-	mov	eax, DWORD PTR -136[rbp]
-	cdqe
+	lea	rax, -64[rbp]	;SALVIAMO L'INIZIO DELL'ARRAY LOCALE A LIVELLO DI MEMORIA IN rax
+	mov	QWORD PTR -72[rbp], rax	;SPOSTIAMO QUESTO VALORE (IN 64 BIT) IN BASE - 72 BYTE IN MEMORIA (QUESTO È IL PUNTATORE int* pointer_global)
+	mov	rax, QWORD PTR -72[rbp]	;SALVIAMO QUESTO VALORE(L VALORE IN MEMORIA A CUI PUNTA) A 64 BIT IN rax
+	mov	esi, 11	;IMPOSTIAMO 11 DENTRO esi PROBABILMENTE PER UN ALTRO for(;;)
+	mov	rdi, rax	;SPOSTIAMO rax DENTRO rdi
+	call	"scrivi_array"	;CHIAMIAMO LA FUNZIONE INTERNA scrivi_array
+	mov	DWORD PTR -136[rbp], 0	;METTIAMO A BASE - 136 BYTE UN ALTRO 32 BIT DI ZERO (int i = 0) (PROBABILMENTE PER L'ENNESIMO for(;;))
+	jmp	.L16	;SALTO INCODINZIONATO ALLA SEZIONE L16
+.L17:	;SEZIONE L17
+	mov	eax, DWORD PTR -136[rbp]	;SPOSTA IL VALORE DI i DENTRO eax
+	cdqe	;ESTENDI IL VALORE DI i (32 BIT) A 64 BIT ESTENDENDO IL BIT DEL SEGNO
 	mov	eax, DWORD PTR -64[rbp+rax*4]
 	lea	rdx, .LC58[rip]
 	mov	esi, eax
 	mov	rdi, rdx
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -136[rbp], 1
-.L16:
-	cmp	DWORD PTR -136[rbp], 10
-	jle	.L17
+.L16:	;SEZIONE L16
+	cmp	DWORD PTR -136[rbp], 10	;COMPARIAMO int i = 0 CON 10 (i <= 10)
+	jle	.L17	;SALTO CONDIZIONATO CHE AVVIENE SOLO SE i <= 10 È VERA
 	mov	edi, 10
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, "array_int_globale"[rip]
@@ -724,11 +726,11 @@
 	call	"azzera_array"
 	lea	rax, .LC59[rip]
 	mov	rdi, rax
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -132[rbp], 0
 	jmp	.L18
-.L19:
+.L19:	;SEZIONE L19
 	mov	eax, DWORD PTR -132[rbp]
 	cdqe
 	lea	rdx, 0[0+rax*4]
@@ -737,21 +739,21 @@
 	lea	rdx, .LC60[rip]
 	mov	esi, eax
 	mov	rdi, rdx
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -132[rbp], 1
-.L18:
+.L18:	;SEZIONE L18
 	cmp	DWORD PTR -132[rbp], 10
 	jle	.L19
 	mov	edi, 10
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC61[rip]
 	mov	rdi, rax
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -128[rbp], 0
 	jmp	.L20
-.L21:
+.L21:	;SEZIONE L21
 	mov	eax, DWORD PTR -128[rbp]
 	cdqe
 	lea	rdx, 0[0+rax*4]
@@ -760,44 +762,44 @@
 	lea	rdx, .LC60[rip]
 	mov	esi, eax
 	mov	rdi, rdx
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -128[rbp], 1
-.L20:
+.L20:	;SEZIONE L20
 	cmp	DWORD PTR -128[rbp], 99
 	jle	.L21
 	mov	edi, 10
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC62[rip]
 	mov	rdi, rax
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -124[rbp], 0
 	jmp	.L22
-.L23:
+.L23:	;SEZIONE L23
 	mov	eax, DWORD PTR -124[rbp]
 	cdqe
 	mov	eax, DWORD PTR -64[rbp+rax*4]
 	lea	rdx, .LC60[rip]
 	mov	esi, eax
 	mov	rdi, rdx
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -124[rbp], 1
-.L22:
+.L22:	;SEZIONE L22
 	cmp	DWORD PTR -124[rbp], 10
 	jle	.L23
-	mov	eax, 0
+	mov	eax, 0	;AZZERA eax
 	mov	rdx, QWORD PTR -8[rbp]
 	sub	rdx, QWORD PTR fs:40
 	je	.L25
 	call	"__stack_chk_fail"@PLT	;CHIAMA LA FUNZIONE DI CONTROLLO DELLO STACK CANARY CHE TI KILLA IL PROCESSO
-.L25:
+.L25:	;SEZIONE L25
 	leave
 	.cfi_def_cfa 7, 8	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 	ret
 	.cfi_endproc	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
-.LFE2:
+.LFE2:	;SEZIONE LFE2
 	.size	"main", .-"main"	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 	.ident	"GCC: (GNU) 16.2.1 20260810"	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 	.section	.note.GNU-stack,"",@progbits	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO		
