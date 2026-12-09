@@ -289,53 +289,53 @@
 	mov	rdi, rdx	;SALVIAMO IL VALORE CHE PRIMA ABBIAMO MESSO IN rdx IN rdi
 	mov	eax, 0		;AZZERARE eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC6[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC6[rip]	;COPIAMO IN rax IL VALORE DI MEMORIA CHE CORRISPONDE A rip + distanza(rip, .LC6)
+	mov	esi, 8	;SPOSTIAMO IL VALORE 8 IN esi ATTENZIONE QUI IL COMPILATORE HA CALCOLATO sizeof(pointer_char) PRIMA DI SCRIVERE L'ASSEMBLY, IN C I PUNTATORI SONO SEMPRE DI 8 BYTE
+	mov	rdi, rax	;SPOSTIAMO IL VALORE DI rax IN rdi
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC7[rip]
-	mov	esi, 1
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC7[rip]	;SPOSTIAMO IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC7)
+	mov	esi, 1	;COME PRIMA 1 È IL CALCOLO DI sizeof(*pointer_char)
+	mov	rdi, rax	;SPOSTIAMO IL VALORE DI rax IN rdi
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC8[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC8[rip]	;SPOSTIAMO IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC8)
+	mov	esi, 8	;COME PRIMA sizeof(&pointer_char) UN INDIRIZZO DI MEMORIA HA SEMPRE DIMENSIONE 8 BYTE
+	mov	rdi, rax	;SPOSTA IL VALORE SALVATO IN rax IN rdi
+	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -112[rbp]
-	lea	rdx, .LC9[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -112[rbp]	;SPOSTIAMO IN rax IL VALORE IN 64 BIT SALVATO IN MEMORIA PARTENDO DA BASE - 112 BYTE (PRECISIAMO, È: &pointer_char o anche *poiner_2_char)
+	lea	rdx, .LC9[rip]	;SPOSTA IN rdx IL VALORE DI MEMORIA LEGATO A rip + distanza(rip, LC9)
+	mov	rsi, rax	;SPOSTIAMO IL VALORE SALVATO IN rax IN rsi
+	mov	rdi, rdx	;SPOSTIAMO IL VALORE SALVATO IN rdx IN rdi
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -112[rbp]
-	mov	rax, QWORD PTR [rax]
-	lea	rdx, .LC10[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -112[rbp]	;SPOSTIAMO ANCORA IL VALORE A 64 BIT DA BASE - 112 BYTE AL REGISTRO rax
+	mov	rax, QWORD PTR [rax]	;ADESSO SPOSTIAMO IN rax IL VALORE A CUI rax STA PUNTANDO IN MEMORIA (ERGO STIAMO VEDENDO *pointer_2_char = pointer_char) ÈUNTATORE pointer_2_char DEFERENZIATO
+	lea	rdx, .LC10[rip]	;SALVIAMO IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC10)
+	mov	rsi, rax	;SALVIAMO IN rsi IL VALORE CHE ABBIAMO SALVATO PRIMA IN rax
+	mov	rdi, rdx	;SALVIAMO IN rdi IL VALORE SALVATO PRECEDENTEMENTE IN rdx
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	rax, QWORD PTR -112[rbp]
-	mov	rax, QWORD PTR [rax]
-	movzx	eax, BYTE PTR [rax]
-	movsx	eax, al
-	lea	rdx, .LC11[rip]
-	mov	esi, eax
-	mov	rdi, rdx
-	mov	eax, 0
+	mov	rax, QWORD PTR -112[rbp]	;MUOVIAMO ANCORA IN rax 64 BIT DI MEMORIA PARTENDO DA BASE - 112 BYTE (DOVE SI TROVA SEMPRE char* pointer_2_char = &pointer_char)
+	mov	rax, QWORD PTR [rax]	;MUOVIAMO IN rax IL VALORE IN MEMORIA A CUI rax STA PUNTANDO
+	movzx	eax, BYTE PTR [rax]	;MUOVI IN eax 8 BIT DA rax E AZZERA I BIT NON MODIFICATI (movzx)
+	movsx	eax, al		;MUOVI GLI 8 BIT DI al IN eax E PROLUNGA IL BIT SEGNO PER TUTTI I BYTE NON MODIFICATI (movsx)
+	lea	rdx, .LC11[rip]	;MUOVI IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC11)
+	mov	esi, eax	;MUOVI IN esi IL VALORE CHE ABBIAMO SALVATO IN eax
+	mov	rdi, rdx	;MUOVI IN rdi IL VALORE CHE ABBIAMO SALVATO IN rdx
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, -112[rbp]
-	lea	rdx, .LC12[rip]
-	mov	rsi, rax
-	mov	rdi, rdx
-	mov	eax, 0
+	lea	rax, -112[rbp]	;SALVIAMO IN rax IL VALORE DI MEMORIA BASE - 112 BYTE (IL VALORE DI MEMORIA DOVE SI TROVA pointer_2_char) SALVIAMO IN rax &pointer_2_char 
+	lea	rdx, .LC12[rip]	;SALVIAMO IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC12)
+	mov	rsi, rax	;SALVIAMO IN rsi IL VALORE IN rax
+	mov	rdi, rdx	;SALVIAMO IN rdi IL VALORE IN rdx
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC13[rip]
-	mov	esi, 8
-	mov	rdi, rax
-	mov	eax, 0
+	lea	rax, .LC13[rip]	;SPOSTIAMO IL VALORE DI MEMORIA rip + distanza(rip, LC13) IN rax
+	mov	esi, 8	;SPOSTIAMO IL VALORE DI 8 IN esi (SEMPRE PER sizeof())
+	mov	rdi, rax	;SPOSTIAMO rax IN rdi
+	mov	eax, 0	;AZZERIAMO eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC14[rip]
 	mov	esi, 8
@@ -428,65 +428,65 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC28[rip]
 	mov	esi, 4
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, -156[rbp]
 	lea	rdx, .LC29[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -96[rbp]
 	lea	rdx, .LC30[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -96[rbp]
 	mov	eax, DWORD PTR [rax]
 	lea	rdx, .LC31[rip]
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, -96[rbp]
 	lea	rdx, .LC32[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC33[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC34[rip]
 	mov	esi, 4
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC35[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -88[rbp]
 	lea	rdx, .LC36[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -88[rbp]
 	mov	rax, QWORD PTR [rax]
 	lea	rdx, .LC37[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -88[rbp]
 	mov	rax, QWORD PTR [rax]
 	mov	eax, DWORD PTR [rax]
@@ -494,46 +494,46 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, -88[rbp]
 	lea	rdx, .LC39[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC40[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC41[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC42[rip]
 	mov	esi, 4
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC43[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -80[rbp]
 	lea	rdx, .LC44[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -80[rbp]
 	mov	rax, QWORD PTR [rax]
 	lea	rdx, .LC45[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -80[rbp]
 	mov	rax, QWORD PTR [rax]
 	mov	rax, QWORD PTR [rax]
@@ -541,7 +541,7 @@
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	rax, QWORD PTR -80[rbp]
 	mov	rax, QWORD PTR [rax]
 	mov	rax, QWORD PTR [rax]
@@ -550,40 +550,40 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, -80[rbp]
 	lea	rdx, .LC48[rip]
 	mov	rsi, rax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC49[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC50[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC51[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC52[rip]
 	mov	esi, 4
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC53[rip]
 	mov	esi, 8
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -152[rbp], 0
 	jmp	.L8
 .L9:
@@ -596,13 +596,13 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -152[rbp], 1
 .L8:
 	cmp	DWORD PTR -152[rbp], 10
 	jle	.L9
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, "array_int_globale"[rip]
 	mov	QWORD PTR -72[rbp], rax
 	mov	rax, QWORD PTR -72[rbp]
@@ -621,13 +621,13 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -148[rbp], 1
 .L10:
 	cmp	DWORD PTR -148[rbp], 10
 	jle	.L11
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, "array_non_inizializzato"[rip]
 	mov	QWORD PTR -72[rbp], rax
 	mov	rax, QWORD PTR -72[rbp]
@@ -646,13 +646,13 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -144[rbp], 1
 .L12:
 	cmp	DWORD PTR -144[rbp], 99
 	jle	.L13
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -64[rbp], 10
 	mov	DWORD PTR -60[rbp], 9
 	mov	DWORD PTR -56[rbp], 8
@@ -674,13 +674,13 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -140[rbp], 1
 .L14:
 	cmp	DWORD PTR -140[rbp], 10
 	jle	.L15
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, -64[rbp]
 	mov	QWORD PTR -72[rbp], rax
 	mov	rax, QWORD PTR -72[rbp]
@@ -697,13 +697,13 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -136[rbp], 1
 .L16:
 	cmp	DWORD PTR -136[rbp], 10
 	jle	.L17
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, "array_int_globale"[rip]
 	mov	QWORD PTR -72[rbp], rax
 	mov	rax, QWORD PTR -72[rbp]
@@ -725,7 +725,7 @@
 	lea	rax, .LC59[rip]
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -132[rbp], 0
 	jmp	.L18
 .L19:
@@ -738,17 +738,17 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -132[rbp], 1
 .L18:
 	cmp	DWORD PTR -132[rbp], 10
 	jle	.L19
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC61[rip]
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -128[rbp], 0
 	jmp	.L20
 .L21:
@@ -761,17 +761,17 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -128[rbp], 1
 .L20:
 	cmp	DWORD PTR -128[rbp], 99
 	jle	.L21
 	mov	edi, 10
-	call	"putchar"@PLT
+	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	lea	rax, .LC62[rip]
 	mov	rdi, rax
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	mov	DWORD PTR -124[rbp], 0
 	jmp	.L22
 .L23:
@@ -782,7 +782,7 @@
 	mov	esi, eax
 	mov	rdi, rdx
 	mov	eax, 0
-	call	"printf"@PLT
+	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
 	add	DWORD PTR -124[rbp], 1
 .L22:
 	cmp	DWORD PTR -124[rbp], 10
@@ -791,13 +791,13 @@
 	mov	rdx, QWORD PTR -8[rbp]
 	sub	rdx, QWORD PTR fs:40
 	je	.L25
-	call	"__stack_chk_fail"@PLT
+	call	"__stack_chk_fail"@PLT	;CHIAMA LA FUNZIONE DI CONTROLLO DELLO STACK CANARY CHE TI KILLA IL PROCESSO
 .L25:
 	leave
-	.cfi_def_cfa 7, 8
+	.cfi_def_cfa 7, 8	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 	ret
-	.cfi_endproc
+	.cfi_endproc	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 .LFE2:
-	.size	"main", .-"main"
-	.ident	"GCC: (GNU) 16.2.1 20260810"
-	.section	.note.GNU-stack,"",@progbits
+	.size	"main", .-"main"	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
+	.ident	"GCC: (GNU) 16.2.1 20260810"	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
+	.section	.note.GNU-stack,"",@progbits	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO		
