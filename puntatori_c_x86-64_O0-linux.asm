@@ -694,110 +694,110 @@
 .L17:	;SEZIONE L17
 	mov	eax, DWORD PTR -136[rbp]	;SPOSTA IL VALORE DI i DENTRO eax
 	cdqe	;ESTENDI IL VALORE DI i (32 BIT) A 64 BIT ESTENDENDO IL BIT DEL SEGNO
-	mov	eax, DWORD PTR -64[rbp+rax*4]
-	lea	rdx, .LC58[rip]
-	mov	esi, eax
-	mov	rdi, rdx
+	mov	eax, DWORD PTR -64[rbp+rax*4]	;ADESSO METTIAMO IL VALORE ALL'INDIRIZZO DI MEMORIA (BASE + rax*4) - 64 BYTE (STIAMO SCORRENDO CON i L'ARRAY LOCALE) 
+	lea	rdx, .LC58[rip]	;SALVIAMO IN rdx L'INDIRIZZO rip + distanza(rip, LC58)
+	mov	esi, eax	;SPOSTA eax IN esi
+	mov	rdi, rdx	;SPOSTA rdx IN rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -136[rbp], 1
+	add	DWORD PTR -136[rbp], 1	;AGGIUNGI 1 A i (QUINDI i++)
 .L16:	;SEZIONE L16
 	cmp	DWORD PTR -136[rbp], 10	;COMPARIAMO int i = 0 CON 10 (i <= 10)
 	jle	.L17	;SALTO CONDIZIONATO CHE AVVIENE SOLO SE i <= 10 È VERA
-	mov	edi, 10
+	mov	edi, 10	;PER QUALCHE FOTTUTO MOTIVO METTIAMO ANCORA 10 IN edi
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, "array_int_globale"[rip]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 11
-	mov	rdi, rax
-	call	"azzera_array"
-	lea	rax, "array_non_inizializzato"[rip]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 100
-	mov	rdi, rax
-	call	"azzera_array"
-	lea	rax, -64[rbp]
-	mov	QWORD PTR -72[rbp], rax
-	mov	rax, QWORD PTR -72[rbp]
-	mov	esi, 11
-	mov	rdi, rax
-	call	"azzera_array"
-	lea	rax, .LC59[rip]
-	mov	rdi, rax
+	lea	rax, "array_int_globale"[rip]	;SALVIAMO IN rax L'INDIRIZZO rip + distanza(rip, array_int_globale) (CIOÈ L'INIZIO IN MEMORIA DI array_int_globale)
+	mov	QWORD PTR -72[rbp], rax	;SPOSTA IL VALORE SALVATO IN rax (CIOÈ L'INDIRIZZO DI INIZIO DI array_int_globale) IN MEMORIA A BASE - 72 BYTE (IN FORMATO 64 BIT)
+	mov	rax, QWORD PTR -72[rbp]	;SPOSTA IN rax IL VALORE A 64 BIT SALVATO IN MEMORIA ALL'INDIRIZZO BASE - 72 BYTE (RIDONDANTE PER lea rax, "array_int_globale"[rip])
+	mov	esi, 11	;SPOSTA 11 IN esi (PROBABILMENTE PER UN for(;;))
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	call	"azzera_array"	;CHIAMA LA FUNZIONE INTERNA azzera_array
+	lea	rax, "array_non_inizializzato"[rip]	;SPOSTA IN rax L'INDIRIZZO DI MEMORIA rip + distanza(rip, array_non_inizializzato)
+	mov	QWORD PTR -72[rbp], rax	;SPOSTA IL VALORE (A 64 BIT) SOPRA IN MEMORIA A BASE - 72 BYTE (SOVRASCRIVE array_int_globale)
+	mov	rax, QWORD PTR -72[rbp]	;SALVA IN rax IL VALORE IN MEMORIA CARICATO SOPRA (RIDONDANTE CON lea rax, "array_non_inizializzato"[rip])
+	mov	esi, 100	;SPOSTA IN esi 100 (PROBABILMENTE IN PREPARAZIONE DI UN for(;;))
+	mov	rdi, rax	;SPOSTA rax IN rdi
+	call	"azzera_array"	;CHIAMA LA FUNZIONE INTERNA azzera_array
+	lea	rax, -64[rbp]	;SALVA IN rax L'INDIRIZZO BASE - 64 BYTE (L'INDIRIZZO DI MEMORIA DOVE INIZIA L'ARRAY LOCALE)
+	mov	QWORD PTR -72[rbp], rax	;SALVIAMO QUESTO DATO A 64 BIT A BASE - 72 BYTE (SOVRASCRIVENDO IL PUNTATORE A INIZIO array_non_inizializzato)
+	mov	rax, QWORD PTR -72[rbp]	;MUOVI 64 BIT DA BASE - 72 BYTE IN rax
+	mov	esi, 11	;PIAZZA IN esi 11 (PER IL for(;;))
+	mov	rdi, rax	;COPIA rax IN rdi
+	call	"azzera_array"	;CHIAMA LA FUNZIONE INTERNA azzera_array
+	lea	rax, .LC59[rip]	;COPIA IN rax L'INDIRIZZO rip + dimensione(rip, LC59)
+	mov	rdi, rax	;COPIA rax IN rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -132[rbp], 0
-	jmp	.L18
+	mov	DWORD PTR -132[rbp], 0	;AZZERIAMO 32 BIT A BASE - 132 BYTE (PROBABILMENTE int i = 0)
+	jmp	.L18	;SALTO INCONDIZIONATO A L18
 .L19:	;SEZIONE L19
-	mov	eax, DWORD PTR -132[rbp]
-	cdqe
-	lea	rdx, 0[0+rax*4]
-	lea	rax, "array_int_globale"[rip]
-	mov	eax, DWORD PTR [rdx+rax]
-	lea	rdx, .LC60[rip]
-	mov	esi, eax
-	mov	rdi, rdx
+	mov	eax, DWORD PTR -132[rbp]	;MUOVI DENTRO eax IL VALORE DI i
+	cdqe	;ESTENDE IL VALORE DI i DA 32 BIT A 64 BIT ESTENDENDO IL BIT DEL SEGNO
+	lea	rdx, 0[0+rax*4]	;COPIA L'INDIRIZZO DI rax*4 DENTRO rdx
+	lea	rax, "array_int_globale"[rip]	;SPOSTA IN rax L'INDIRIZZO DI rip + distanza(rip, array_int_globale)
+	mov	eax, DWORD PTR [rdx+rax]	;MUOVI DENTRO eax IL VALORE A 32 BIT CON INDIRIZZO DI MEMORIA (rdx+rax) (STIAMO SCORRENDO array_int_globale[i])
+	lea	rdx, .LC60[rip]	;MUOVI DENTRO rdx L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC60)
+	mov	esi, eax	;MUOVI eax DENTRO esi
+	mov	rdi, rdx	;MUOVI rdx DENTRO rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -132[rbp], 1
+	add	DWORD PTR -132[rbp], 1	;AGGIUNGI A i 1 (QUINDI i++)
 .L18:	;SEZIONE L18
-	cmp	DWORD PTR -132[rbp], 10
-	jle	.L19
-	mov	edi, 10
+	cmp	DWORD PTR -132[rbp], 10	;COMPARIAMO i (CHE SI TROVA A BASE - 132 BYTE) A 10 (i <= 10)
+	jle	.L19	;SE LA CONDIZIONE (i <= 10) RISULTA VERA ALLORA FA IL SALTO A L19
+	mov	edi, 10	;CONTINUIAMO A METTERE 10 IN edi
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC61[rip]
-	mov	rdi, rax
+	lea	rax, .LC61[rip]	;METTIAMO IN rax IL VALORE DI MEMORIA rip + distanza(rip, LC61)
+	mov	rdi, rax	;METTIAMO rax IN rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -128[rbp], 0
-	jmp	.L20
+	mov	DWORD PTR -128[rbp], 0	;AZZERIAMO 32 BIT DI MEMORIA A BASE - 128 BYTE (PROBABILMENTE UN ALTRO int i = 0)
+	jmp	.L20	;SALTO INCONDIZIONATO A L20
 .L21:	;SEZIONE L21
-	mov	eax, DWORD PTR -128[rbp]
-	cdqe
-	lea	rdx, 0[0+rax*4]
-	lea	rax, "array_non_inizializzato"[rip]
-	mov	eax, DWORD PTR [rdx+rax]
-	lea	rdx, .LC60[rip]
-	mov	esi, eax
-	mov	rdi, rdx
+	mov	eax, DWORD PTR -128[rbp]	;SALVIAMO IL VALORE DI i DENTRO eax
+	cdqe	;ESTENDIAMO IL VALORE DI i DA 32 BIT A 64 BIT ESTENDENDO IL BIT DEL SEGNO
+	lea	rdx, 0[0+rax*4]		;COPIA L'INDIRIZZO DI rax*4 DENTRO rdx
+	lea	rax, "array_non_inizializzato"[rip]		;SPOSTA IN rax L'INDIRIZZO DI rip + distanza(rip, array_non_inizializzato)
+	mov	eax, DWORD PTR [rdx+rax]	;MUOVI DENTRO eax IL VALORE A 32 BIT CON INDIRIZZO DI MEMORIA (rdx+rax) (STIAMO SCORRENDO array_non_inizializzato[i])
+	lea	rdx, .LC60[rip]		;MUOVI DENTRO rdx L'INDIRIZZO DI MEMORIA rip + distanza(rip, LC60)
+	mov	esi, eax	;MUOVI eax DENTRO esi
+	mov	rdi, rdx	;MUOVI rdx DENTRO rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -128[rbp], 1
+	add	DWORD PTR -128[rbp], 1	;AGGIUNGI A i 1 (QUINDI i++)
 .L20:	;SEZIONE L20
-	cmp	DWORD PTR -128[rbp], 99
-	jle	.L21
-	mov	edi, 10
+	cmp	DWORD PTR -128[rbp], 99	;COMPARA IL VALORE DI i (CHE SI TROVA A BASE - 128 BYTE) CON 99 (i <= 99 O i < 100)
+	jle	.L21	;SALTO CONDIZIONATO A L21 SOLO SE i <= 99 RISULTA VERO
+	mov	edi, 10	;ANCORA UNA VOLTA METTIAMO IN edi 10
 	call	"putchar"@PLT	;CHIAMIAMO putchar() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	lea	rax, .LC62[rip]
-	mov	rdi, rax
+	lea	rax, .LC62[rip]	;SALVIAMO DENTRO rax L'INDIRIZZO rip + distanza(rip, LC62)
+	mov	rdi, rax	;SALVIAMO DENTRO rdi IL VALORE DI rax
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	mov	DWORD PTR -124[rbp], 0
-	jmp	.L22
+	mov	DWORD PTR -124[rbp], 0	;AZZERIAMO 32 BIT DA BASE - 124 (PROBABILMENTE L'ENNESIMO int i = 0)
+	jmp	.L22	;SALTO INCONDIZIONATO A L22
 .L23:	;SEZIONE L23
-	mov	eax, DWORD PTR -124[rbp]
-	cdqe
-	mov	eax, DWORD PTR -64[rbp+rax*4]
-	lea	rdx, .LC60[rip]
-	mov	esi, eax
-	mov	rdi, rdx
+	mov	eax, DWORD PTR -124[rbp]	;COPIA 32 BIT DEL VALORE IN MEMORIA A BASE - 124 BIT (i) IN eax
+	cdqe	;ESTENDI A 64 BIT IL VALORE A 32 BIT DI i ESTENDENDO IL VALORE DEL BIT DEL SEGNO
+	mov	eax, DWORD PTR -64[rbp+rax*4]	;SALVIAMO IN eax IL VALORE DI MEMORIA CHE SI TROVA A (BASE + rax*4) - 64 BYTE (STIAMO USANDO i PER SCORRERE L'ARRAY LOCALE)
+	lea	rdx, .LC60[rip]	;SALVIAMO IN rdx IL VALORE DI MEMORIA rip + distanza(rip, LC60)
+	mov	esi, eax	;COPIA eax DENTRO esi
+	mov	rdi, rdx	;COPIA rdx DENTRO rdi
 	mov	eax, 0	;AZZERA eax
 	call	"printf"@PLT	;CHIAMIAMO printf() ESTERNA DALLA LIBC DANDOGLI IN PASTO (PER COME VUOLE L'ABI) rsi E rdi
-	add	DWORD PTR -124[rbp], 1
+	add	DWORD PTR -124[rbp], 1	;AGGIUNGI A i 1 (QUINDI i++)
 .L22:	;SEZIONE L22
-	cmp	DWORD PTR -124[rbp], 10
-	jle	.L23
+	cmp	DWORD PTR -124[rbp], 10	;COMPARIAMO i (CHE SI TROVA A BASE - 124 BYTE) A 10 (i <= 10)
+	jle	.L23	;SALTO CONDIZIONATO A L23 SE E SOLO SE i <= 10 RISULTA VERO
 	mov	eax, 0	;AZZERA eax
-	mov	rdx, QWORD PTR -8[rbp]
-	sub	rdx, QWORD PTR fs:40
-	je	.L25
+	mov	rdx, QWORD PTR -8[rbp]	;COPIA IN rdx IL VALORE (A 64 BIT) SALVATO IN MEMORIA DELLO STACK CANARY
+	sub	rdx, QWORD PTR fs:40	;CONFRONTA IL VALORE IN rax CON IL VALORE ORIGINALE IN fs
+	je	.L25	;SALTO CONDIZIONATO A L25 SOLAMENTE SE rax == fs
 	call	"__stack_chk_fail"@PLT	;CHIAMA LA FUNZIONE DI CONTROLLO DELLO STACK CANARY CHE TI KILLA IL PROCESSO
 .L25:	;SEZIONE L25
-	leave
+	leave	;COPIA IL VALORE SALVATO IN rbp IN rsp E POI VAI A QUELL'INDIRIZZO IN MEMORIA PRENDI IL VALORE E SALVALO IN rbp UNA VOLTA CHE HAI FATTO QUESTO AUMENTA rsp DI 8 BYTE (UNIONE DI mov rsp, rbp E pop rbp)
 	.cfi_def_cfa 7, 8	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
-	ret
+	ret	;SPOSTA IL VALORE A CUI rsp PUNTA IN rip E AUMENTA rsp DI 8 BYTE
 	.cfi_endproc	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
 .LFE2:	;SEZIONE LFE2
 	.size	"main", .-"main"	;ROBA PER L'ASSEMBLATORE, LINKER, DEBUGGER, DISASSEMBLATORE, TABELLA SIMBOLI E LINKING DINAMICO
